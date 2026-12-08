@@ -25,19 +25,23 @@ jobs:
             pattern: "*.deb"
             FPC_VER: "3.2.2-210709"
             ARCH_VER: "amd64"
+            SB_PLATFORM: "linux-amd64"
           - os: ubuntu-24.04-arm
             artifact_name: Spectral-RaspberryPi
             pattern: "*.deb"
             FPC_VER: "3.2.3-240813"
             ARCH_VER: "arm64"
+            SB_PLATFORM: "linux-arm64"
           - os: macos-latest
             artifact_name: Spectral-macOS
             pattern: "*.dmg"
             FPC_VER: "3.2.4rc1a"
+            SB_PLATFORM: "macos-arm64"
           - os: windows-latest
             artifact_name: Spectral-Windows
             pattern: "windows/*.exe"
             FPC_VER: "3.2.2"
+            SB_PLATFORM: "windows-x64"
 
     steps:
     - name: Checkout Source Code
@@ -60,8 +64,7 @@ jobs:
 
         sudo apt-get update
 
-        # Install all Lazarus dependencies, plus libusb-dev (needed to build
-        # SeaBreeze) and patchelf (used by `make package_deb` to set rpath)
+        # Install all Lazarus dependencies
         sudo apt-get install -y \
           libgtk2.0-dev \
           libgtk2.0-0 \
@@ -73,9 +76,7 @@ jobs:
           libpango-1.0-0 \
           libpangocairo-1.0-0 \
           libgdk-pixbuf2.0-0 \
-          libatk1.0-0 \
-          libusb-dev \
-          patchelf
+          libatk1.0-0
 
         sudo dpkg -i fpc-laz_${{ matrix.FPC_VER }}_${{ matrix.ARCH_VER }}.deb fpc-src_${{ matrix.FPC_VER }}_${{ matrix.ARCH_VER }}.deb lazarus-project_${LAZ_VER}_${{ matrix.ARCH_VER }}.deb
         sudo apt-get install -f -y
@@ -144,9 +145,6 @@ jobs:
         echo "Updated /etc/fpc.cfg:"
         cat /etc/fpc.cfg
 
-        # Install libusb (SeaBreeze build dependency); adjust if not needed
-        brew install libusb pkg-config
-
         # Remove the Lazarus/FPC installer files now that they're installed, so
         # they don't get picked up by the "*.dmg" glob when uploading OUR app package
         rm -f "$FPC_DMG" "$LAZ_ZIP"
@@ -182,43 +180,27 @@ jobs:
       run: lazbuild ${LAZARUS_DIR:+--lazarusdir="$LAZARUS_DIR"} --build-mode=Release src/spectral.lpi
 
     # ==========================================
-    # 4. Build SeaBreeze (native C/C++ dependency)
+    # 4. Download SeaBreeze (prebuilt library from ovidiopr/SeaBreeze releases)
     # ==========================================
 
-    - name: Build SeaBreeze library
-      if: runner.os != 'Windows'
-      # Windows gets SeaBreeze.dll from the official installer
-      run: make seabreeze
-
-    - name: Get SeaBreeze.dll (Windows)
-      if: matrix.os == 'windows-latest'
-      shell: powershell
+    - name: Download SeaBreeze
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
-        # We pull the DLL straight out of the official installer
-        $MsiUrl = "https://sourceforge.net/projects/seabreeze/files/SeaBreeze/installers/seabreeze-3.0.11-Setup64.msi/download"
-        Invoke-WebRequest -Uri "${MsiUrl}" -OutFile ".\seabreeze-setup.msi" -UserAgent [Microsoft.PowerShell.Commands.PSUserAgent]::FireFox
-
-        if (-not (Get-Item seabreeze-setup.msi).Length -or (Get-Item seabreeze-setup.msi).Length -lt 100KB) {
-          Write-Error "Downloaded file doesn't look like a valid MSI (likely got an HTML page). Check the SourceForge URL."
-          exit 1
-        }
-
-        # Administrative install: unpacks the MSI's files without actually installing anything
-        $ExtractDir = "$PWD\seabreeze_extract"
-        msiexec /a "$PWD\seabreeze-setup.msi" /qn TARGETDIR="$ExtractDir"
-        Start-Sleep -Seconds 5   # msiexec /a returns before the background process finishes writing files
-
-        $Dll = Get-ChildItem -Path $ExtractDir -Filter "SeaBreeze.dll" -Recurse | Select-Object -First 1
-        if (-not $Dll) {
-          Write-Error "SeaBreeze.dll not found inside the extracted MSI contents"
-          exit 1
-        }
-
-        # windows/Spectral.nsi bundles this alongside the app binary
-        Copy-Item $Dll.FullName -Destination ".\windows\SeaBreeze.dll"
-        Write-Host "Extracted $($Dll.FullName) -> .\windows\SeaBreeze.dll"
-
-        Remove-Item seabreeze-setup.msi, $ExtractDir -Recurse -Force
+        set -eu
+        version=$(tr -d '\r\n ' < SEABREEZE_VERSION)
+        name="seabreeze-${version}-${{ matrix.SB_PLATFORM }}"
+        if [ "$RUNNER_OS" = Windows ]; then
+          gh release download "v$version" -R ovidiopr/SeaBreeze -p "$name.zip" -D ..
+          (cd .. && 7z x "$name.zip" > /dev/null && rm "$name.zip")
+        else
+          gh release download "v$version" -R ovidiopr/SeaBreeze -p "$name.tar.gz" -D ..
+          (cd .. && tar xzf "$name.tar.gz" && rm "$name.tar.gz")
+        fi
+        mv "../$name" ../seabreeze
+        # windows/Spectral.nsi bundles windows\SeaBreeze.dll
+        if [ "$RUNNER_OS" = Windows ]; then cp ../seabreeze/bin/SeaBreeze.dll windows/SeaBreeze.dll; fi
 
     # ==========================================
     # 5. Package
@@ -243,8 +225,7 @@ jobs:
         # Add NSIS dir to PATH
         $env:Path += ";C:\Program Files (x86)\NSIS"
         
-        # NOTE: windows/Spectral.nsi should bundle windows\SeaBreeze.dll,
-        # extracted from the official installer in the step above
+        # windows/Spectral.nsi bundles windows\SeaBreeze.dll from the SeaBreeze release
         makensis windows/Spectral.nsi
 
     # ==========================================

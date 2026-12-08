@@ -3,7 +3,7 @@ Version: 1.1.0
 Section: utils
 Priority: optional
 Architecture: @ARCH@
-Depends: libc6
+Depends: libc6, libusb-0.1-4
 Maintainer: Ovidio <ovidio@bytesfall.com>
 Description: Spectral application
  Application for real-time optical spectroscopy.

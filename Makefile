@@ -12,14 +12,11 @@ TARGETCPU      := $(shell fpc -iTP)
 BUILDDIR       := $(BUILD)/$(TARGETOS)-$(TARGETCPU)
 
 # ----------------------------
-# SeaBreeze library (built from source, then bundled into the package)
+# SeaBreeze library (prebuilt, bundled into the packages)
 # ----------------------------
-# Cloned as a sibling directory - same convention as the Pascal deps
-# (bgrabitmap etc.) cloned by the CI workflow.
-SEABREEZE_REPO   := https://github.com/ovidiopr/SeaBreeze.git
-SEABREEZE_SRC    := ../SeaBreeze
-SEABREEZE_LIBDIR := $(SEABREEZE_SRC)/lib
-export CFLAGS += -I$(SEABREEZE_SRC)/include
+# Spectral loads SeaBreeze at run time; unpack a release of the version in SEABREEZE_VERSION into SEABREEZE_DIR
+SEABREEZE_DIR    ?= ../seabreeze
+SEABREEZE_LIBDIR := $(SEABREEZE_DIR)/lib
 
 ifeq ($(UNAME_S),Darwin)
   SEABREEZE_LIB := libseabreeze.dylib
@@ -50,7 +47,7 @@ DEB_ARCH ?= unknown
 # ----------------------------
 # Targets
 # ----------------------------
-.PHONY: all clean seabreeze build build_deb build_dmg package_deb package_dmg
+.PHONY: all clean build build_deb build_dmg package_deb package_dmg
 
 all: build
 
@@ -58,26 +55,9 @@ clean:
 	rm -rf $(BUILD) $(PKGROOT) $(DMG_STAGING) *.deb *.dmg
 
 # ----------------------------
-# SeaBreeze (native C/C++ library dependency)
-# ----------------------------
-# Clones (if not already present) and builds SeaBreeze via its own plain
-# `make` (Linux/macOS only - see README: Windows normally uses Visual Studio
-# instead, so a prebuilt SeaBreeze.dll is vendored for the Windows package).
-seabreeze:
-	@if [ ! -d "$(SEABREEZE_SRC)" ]; then \
-		echo "Cloning SeaBreeze from $(SEABREEZE_REPO)..."; \
-		git clone $(SEABREEZE_REPO) $(SEABREEZE_SRC); \
-	fi
-	@echo "Building SeaBreeze ($(SEABREEZE_LIB))..."
-	$(MAKE) -C $(SEABREEZE_SRC)
-	@test -f "$(SEABREEZE_LIBDIR)/$(SEABREEZE_LIB)" || \
-		{ echo "ERROR: $(SEABREEZE_LIB) not found in $(SEABREEZE_LIBDIR) after build"; exit 1; }
-
-# ----------------------------
 # Build (native)
 # ----------------------------
-# The app links against SeaBreeze, so it must exist before we compile.
-build: seabreeze
+build:
 	cd src/ && $(LAZBUILD) $(APP).lpi --build-mode=Release
 
 # ----------------------------
@@ -91,7 +71,7 @@ package_deb:
 	@test -f "$(BUILDDIR)/$(APP)" || \
 		{ echo "ERROR: $(BUILDDIR)/$(APP) not found - run 'make build' (or build_deb) first"; exit 1; }
 	@test -f "$(SEABREEZE_LIBDIR)/$(SEABREEZE_LIB)" || \
-		{ echo "ERROR: $(SEABREEZE_LIB) not found - run 'make seabreeze' (or build_deb) first"; exit 1; }
+		{ echo "ERROR: $(SEABREEZE_LIBDIR)/$(SEABREEZE_LIB) not found - see BUILDING.md"; exit 1; }
 	rm -rf $(PKGROOT)
 	mkdir -p $(PKGROOT)/DEBIAN
 	mkdir -p $(PKGROOT)/usr/bin
@@ -103,24 +83,14 @@ package_deb:
 	cp $(BUILDDIR)/$(APP) $(PKGROOT)/usr/bin/
 	chmod 755 $(PKGROOT)/usr/bin/$(APP)
 
-	# Install SeaBreeze into an app-private lib dir (avoids clashing with any
-	# system-wide libseabreeze the user may separately have installed) and
-	# point the binary at it via rpath, so no ldconfig/system install is needed.
+	# Spectral looks for the library in /usr/lib/spectral, so no rpath or ldconfig is needed
 	cp $(SEABREEZE_LIBDIR)/$(SEABREEZE_LIB) $(PKGROOT)/usr/lib/$(APP)/
 	chmod 755 $(PKGROOT)/usr/lib/$(APP)/$(SEABREEZE_LIB)
-	@if command -v patchelf >/dev/null 2>&1; then \
-		patchelf --set-rpath '$$ORIGIN/../lib/$(APP)' $(PKGROOT)/usr/bin/$(APP); \
-	else \
-		echo "WARNING: patchelf not found - binary will rely on /etc/ld.so.conf.d instead of rpath"; \
-		mkdir -p $(PKGROOT)/etc/ld.so.conf.d; \
-		echo "/usr/lib/$(APP)" > $(PKGROOT)/etc/ld.so.conf.d/$(APP).conf; \
-	fi
 
 	# Install udev Rules (for spectrometer permissions)
 	cp debian/99-oceanoptics.rules $(PKGROOT)/etc/udev/rules.d/
 
-	# Control and Postinst (postinst should run "ldconfig" - needed if the
-	# ld.so.conf.d fallback above was used)
+	# Control and Postinst
 	sed "s/@ARCH@/$(DEB_ARCH)/" debian/control > $(PKGROOT)/DEBIAN/control
 	cp debian/postinst $(PKGROOT)/DEBIAN/
 	chmod 755 $(PKGROOT)/DEBIAN/postinst
@@ -153,7 +123,7 @@ package_dmg:
 	@test -f "$(BUILDDIR)/$(APP)" || \
 		{ echo "ERROR: $(BUILDDIR)/$(APP) not found - run 'make build' (or build_dmg) first"; exit 1; }
 	@test -f "$(SEABREEZE_LIBDIR)/$(SEABREEZE_LIB)" || \
-		{ echo "ERROR: $(SEABREEZE_LIB) not found - run 'make seabreeze' (or build_dmg) first"; exit 1; }
+		{ echo "ERROR: $(SEABREEZE_LIBDIR)/$(SEABREEZE_LIB) not found - see BUILDING.md"; exit 1; }
 	$(eval STAGING := $(DMG_STAGING))
 	$(eval APP_BUNDLE := $(STAGING)/$(APP).app)
 	rm -rf $(STAGING)
