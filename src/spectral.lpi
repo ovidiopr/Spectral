@@ -116,7 +116,7 @@
         <Mode0 Name="default"/>
       </Modes>
     </RunParams>
-    <RequiredPackages Count="7">
+    <RequiredPackages Count="8">
       <Item1>
         <PackageName Value="Spectrometers"/>
         <DefaultFilename Value="..\components\spectrometers\spectrometers.lpk" Prefer="True"/>
@@ -140,6 +140,9 @@
         <PackageName Value="SpectrometerDialogs"/>
         <DefaultFilename Value="..\components\spectrometerdialogs\spectrometerdialogs.lpk" Prefer="True"/>
       </Item7>
+      <Item8>
+        <PackageName Value="ExtSVGImageList"/>
+      </Item8>
     </RequiredPackages>
     <Units Count="9">
       <Unit0>

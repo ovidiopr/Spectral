@@ -7,7 +7,7 @@ interface
 uses LCLIntf, LCLType, SysUtils, Classes, Graphics, Forms, Controls, Menus,
   Dialogs, Buttons, ExtCtrls, ComCtrls, TAGraph, TAChartUtils, TATools, ClipBrd,
   ActnList, StdCtrls, Spin, FileUtil, Restore, LazFileUtils, RTTIGrids,
-  TAChartAxis, uSciEdit, SptTypes, uSpectrometer, uSpectrometerManager, URangeDlg,
+  TAChartAxis, uSciEdit, uExtSVGImageList, SptTypes, uSpectrometer, uSpectrometerManager, URangeDlg,
   uSpectrometerConfigDlg, USaveSpectraDlg, Measurements,
   // Driver units and their dialog pages register themselves when linked
   uSeaBreezeDriver, uSimSpectrometer, uSeaBreezePages;
@@ -117,7 +117,7 @@ type
     ReferenceAction: TAction;
     BackgroundAction: TAction;
     ConfigureAction: TAction;
-    ImageList: TImageList;
+    ImageList: TExtSVGImageList;
     MainMenu: TMainMenu;
     FileMenu: TMenuItem;
     FileNewItem: TMenuItem;
@@ -147,7 +147,6 @@ type
     btnSave: TToolButton;
     BtnUndo: TToolButton;
     btnNew: TToolButton;
-    ImageList16: TImageList;
     UndoAction: TAction;
     AcquisitionMenu: TMenuItem;
     tb04: TToolButton;
@@ -239,6 +238,7 @@ type
     procedure StopSaveAllActionExecute(Sender: TObject);
     procedure StopSaveAllActionUpdate(Sender: TObject);
     procedure TabControlChange(Sender: TObject);
+    procedure TabControlGetImageIndex(Sender: TObject; TabIndex: Integer; var ImageIndex: Integer);
     procedure TransmittanceActionExecute(Sender: TObject);
     procedure TransmittanceActionUpdate(Sender: TObject);
 
@@ -294,6 +294,10 @@ implementation
 {$R *.lfm}
 
 uses uAbout;
+
+const
+  // Image of each measurement type in ImageList, shown on the measurement tabs
+  DataTypeImages: array[TDataType] of Integer = (11, 12, 13, 14, 15, 16, 17);
 
 // Beginning of general functions
 function DataTypeToString(Value: TDataType): String;
@@ -352,6 +356,9 @@ begin
   begin
     ActiveMeasurement.DataType := Value;
     MainPlot.LeftAxis.Title.Caption := DataTypeUnits[Integer(Value)];
+    // Reassigning the list makes the tabs ask for their image index again
+    TabControl.Images := nil;
+    TabControl.Images := ImageList;
   end;
 end;
 
@@ -716,6 +723,16 @@ begin
   end;
 
   UpdateComponents;
+end;
+
+procedure TfrmSpectral.TabControlGetImageIndex(Sender: TObject; TabIndex: Integer;
+  var ImageIndex: Integer);
+begin
+  if Assigned(FMeasurements) and (TabIndex >= 0) and (TabIndex < FMeasurements.Count) and
+     (FMeasurements[TabIndex] <> nil) then
+    ImageIndex := DataTypeImages[FMeasurements[TabIndex].DataType]
+  else
+    ImageIndex := -1;
 end;
 
 procedure TfrmSpectral.SnapshotActionExecute(Sender: TObject);
