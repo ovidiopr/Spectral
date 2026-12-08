@@ -116,7 +116,7 @@
         <Mode0 Name="default"/>
       </Modes>
     </RunParams>
-    <RequiredPackages Count="6">
+    <RequiredPackages Count="7">
       <Item1>
         <PackageName Value="Spectrometers"/>
         <DefaultFilename Value="..\components\spectrometers\spectrometers.lpk" Prefer="True"/>
@@ -136,8 +136,12 @@
       <Item6>
         <PackageName Value="LazScience"/>
       </Item6>
+      <Item7>
+        <PackageName Value="SpectrometerDialogs"/>
+        <DefaultFilename Value="..\components\spectrometerdialogs\spectrometerdialogs.lpk" Prefer="True"/>
+      </Item7>
     </RequiredPackages>
-    <Units Count="10">
+    <Units Count="9">
       <Unit0>
         <Filename Value="spectral.pas"/>
         <IsPartOfProject Value="True"/>
@@ -170,37 +174,29 @@
         <UnitName Value="Measurements"/>
       </Unit5>
       <Unit6>
-        <Filename Value="uconfigdlg.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="ConfigurationDlg"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-        <UnitName Value="UConfigDlg"/>
-      </Unit6>
-      <Unit7>
         <Filename Value="urangedlg.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="RangeDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="URangeDlg"/>
-      </Unit7>
-      <Unit8>
+      </Unit6>
+      <Unit7>
         <Filename Value="usavespectradlg.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="SaveSpectraDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="USaveSpectraDlg"/>
-      </Unit8>
-      <Unit9>
+      </Unit7>
+      <Unit8>
         <Filename Value="uabout.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="AboutBox"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uAbout"/>
-      </Unit9>
+      </Unit8>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

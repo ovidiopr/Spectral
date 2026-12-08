@@ -8,9 +8,9 @@ uses LCLIntf, LCLType, SysUtils, Classes, Graphics, Forms, Controls, Menus,
   Dialogs, Buttons, ExtCtrls, ComCtrls, TAGraph, TAChartUtils, TATools, ClipBrd,
   ActnList, StdCtrls, Spin, FileUtil, Restore, LazFileUtils, RTTIGrids,
   TAChartAxis, uSciEdit, SptTypes, uSpectrometer, uSpectrometerManager, URangeDlg,
-  UConfigDlg, USaveSpectraDlg, Measurements,
-  // Driver units register themselves when linked
-  uSeaBreezeDriver, uSimSpectrometer;
+  uSpectrometerConfigDlg, USaveSpectraDlg, Measurements,
+  // Driver units and their dialog pages register themselves when linked
+  uSeaBreezeDriver, uSimSpectrometer, uSeaBreezePages;
 
 type
   { TfrmSpectral }
@@ -435,26 +435,15 @@ begin
 end;
 
 procedure TfrmSpectral.ConfigDeviceActionExecute(Sender: TObject);
-//var i: Integer;
+var
+  Dlg: TSpectrometerConfigDialog;
 begin
-  //for i := 0 to 16 do
-  //  ShowMessage(FSBInterface.ActiveDevice.ActiveSpectrometer.EEPROMSlot[i]);
-  ConfigurationDlg.Spectrometer := ActiveMeasurement.Acquisition.Spectrometer;
-  if ConfigurationDlg.Execute then
-  begin
-    with ActiveMeasurement.Acquisition.Spectrometer do
-    begin
-      IntegrationTime := ConfigurationDlg.IntegrationTime;
-      ScansToAverage := ConfigurationDlg.ScansToAverage;
-      BoxcarWidth := ConfigurationDlg.BoxcarWidth;
-
-      StrobeLampEnabled := ConfigurationDlg.StrobeLampEnabled;
-      ElectricDarkEnabled := ConfigurationDlg.ElectricDarkEnabled;
-
-      TriggerMode := ConfigurationDlg.TriggerMode;
-    end;
-
-    TabControlChange(Self);
+  Dlg := TSpectrometerConfigDialog.Create(nil);
+  try
+    Dlg.Spectrometer := ActiveMeasurement.Acquisition.Spectrometer;
+    if Dlg.Execute then TabControlChange(Self);
+  finally
+    Dlg.Free;
   end;
 end;
 

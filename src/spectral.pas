@@ -8,7 +8,7 @@ uses
   {$ENDIF}
   Forms, Interfaces, tachartlazaruspkg,
   SysUtils, Messages, uMain, URangeDlg,
-  UConfigDlg, USaveSpectraDlg, uAbout,
+  USaveSpectraDlg, uAbout,
   Restore;
 
 {$R *.res}
@@ -18,7 +18,6 @@ begin
   Application.Initialize;
   Application.CreateForm(TfrmSpectral, frmSpectral);
   Application.CreateForm(TRangeDlg, RangeDlg);
-  Application.CreateForm(TConfigurationDlg, ConfigurationDlg);
   Application.CreateForm(TSaveSpectraDlg, SaveSpectraDlg);
   Application.CreateForm(TAboutBox, AboutBox);
   Application.Run;
