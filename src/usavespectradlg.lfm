@@ -8,7 +8,7 @@ object SaveSpectraDlg: TSaveSpectraDlg
   ClientHeight = 399
   ClientWidth = 444
   Position = poMainFormCenter
-  LCLVersion = '4.4.0.0'
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   object ButtonPanel: TButtonPanel
@@ -99,23 +99,22 @@ object SaveSpectraDlg: TSaveSpectraDlg
       TabOrder = 3
       OnChange = rbSaveAvailScanChange
     end
-    object seSaveAvailScan: TFloatSpinEdit
+    object seSaveAvailScan: TSciEdit
       AnchorSideLeft.Control = rbSaveAvailScan
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = seSaveScans
       AnchorSideTop.Side = asrBottom
       Left = 177
       Height = 23
+      Hint = 'Time [s] (Equivalents: min, h, d)'
       Top = 48
       Width = 100
-      Alignment = taRightJustify
+      Text = '1.0000 s'
+      UnitFamily = ufTime
+      TrackBarFactor = 2
+      OnUserEdit = seSaveAvailScanChange
       BorderSpacing.Around = 2
-      DecimalPlaces = 3
-      MaxValue = 1000
-      MinValue = 1
       TabOrder = 4
-      Value = 1
-      OnChange = seSaveAvailScanChange
     end
     object rbSaveAllScans: TRadioButton
       AnchorSideLeft.Control = gbSaveOptions
@@ -131,49 +130,6 @@ object SaveSpectraDlg: TSaveSpectraDlg
       TabOrder = 0
       TabStop = True
       OnChange = rbSaveAllScansChange
-    end
-    object pnlUnits: TPanel
-      AnchorSideLeft.Control = seSaveAvailScan
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = seSaveAvailScan
-      AnchorSideTop.Side = asrCenter
-      Left = 279
-      Height = 19
-      Top = 50
-      Width = 59
-      AutoSize = True
-      BorderSpacing.Left = 2
-      BevelOuter = bvNone
-      ClientHeight = 19
-      ClientWidth = 59
-      TabOrder = 5
-      object rbasMS: TRadioButton
-        AnchorSideLeft.Control = pnlUnits
-        AnchorSideTop.Control = pnlUnits
-        Left = 0
-        Height = 19
-        Top = 0
-        Width = 34
-        Caption = 'ms'
-        TabOrder = 0
-        OnChange = rbasMSChange
-      end
-      object rbasS: TRadioButton
-        AnchorSideLeft.Control = rbasMS
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = rbasMS
-        AnchorSideTop.Side = asrCenter
-        Left = 36
-        Height = 19
-        Top = 0
-        Width = 23
-        BorderSpacing.Left = 2
-        Caption = 's'
-        Checked = True
-        TabOrder = 1
-        TabStop = True
-        OnChange = rbasSChange
-      end
     end
   end
   object gbFileOptions: TGroupBox
@@ -329,7 +285,7 @@ object SaveSpectraDlg: TSaveSpectraDlg
       BorderSpacing.Left = 2
       Caption = 'Counter'
       Checked = True
-      TabOrder = 1
+      TabOrder = 2
       TabStop = True
       OnChange = rbFileCounterChange
     end
@@ -361,7 +317,7 @@ object SaveSpectraDlg: TSaveSpectraDlg
       BorderSpacing.Around = 2
       MaxValue = 1000
       MinValue = 1
-      TabOrder = 2
+      TabOrder = 1
       Value = 1
       OnChange = sePaddingChange
     end
@@ -452,54 +408,23 @@ object SaveSpectraDlg: TSaveSpectraDlg
       TabOrder = 2
       OnChange = chbStopTimeChange
     end
-    object seStopTime: TFloatSpinEdit
+    object seStopTime: TSciEdit
       AnchorSideLeft.Control = chbStopTime
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = seStopScans
       AnchorSideTop.Side = asrBottom
       Left = 48
       Height = 23
+      Hint = 'Time [s] (Equivalents: min, h, d)'
       Top = 25
       Width = 100
-      Alignment = taRightJustify
+      Text = '1.0000 s'
+      UnitFamily = ufTime
+      TrackBarFactor = 2
+      OnUserEdit = seStopTimeChange
       BorderSpacing.Left = 2
       BorderSpacing.Top = 2
-      DecimalPlaces = 3
-      MaxValue = 1000
-      MinValue = 1
       TabOrder = 3
-      Value = 1
-      OnChange = seStopTimeChange
-    end
-    object rbStopMS: TRadioButton
-      AnchorSideLeft.Control = seStopTime
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = seStopTime
-      AnchorSideTop.Side = asrCenter
-      Left = 150
-      Height = 19
-      Top = 27
-      Width = 34
-      BorderSpacing.Left = 2
-      Caption = 'ms'
-      TabOrder = 4
-      OnChange = rbStopMSChange
-    end
-    object rbStopS: TRadioButton
-      AnchorSideLeft.Control = rbStopMS
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = rbStopMS
-      AnchorSideTop.Side = asrCenter
-      Left = 186
-      Height = 19
-      Top = 27
-      Width = 23
-      BorderSpacing.Left = 2
-      Caption = 's'
-      Checked = True
-      TabOrder = 5
-      TabStop = True
-      OnChange = rbStopSChange
     end
   end
 end

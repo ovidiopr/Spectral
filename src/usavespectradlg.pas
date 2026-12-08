@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ButtonPanel,
-  StdCtrls, Spin, EditBtn, ExtCtrls, restore, Measurements;
+  StdCtrls, Spin, EditBtn, ExtCtrls, uSciEdit, restore, Measurements;
 
 type
 
@@ -24,18 +24,13 @@ type
     lblPadding: TLabel;
     lblPreview: TLabel;
     lblStopScans: TLabel;
-    pnlUnits: TPanel;
-    rbasMS: TRadioButton;
-    rbasS: TRadioButton;
     rbFileCounter: TRadioButton;
     rbSaveAllScans: TRadioButton;
-    rbStopMS: TRadioButton;
-    rbStopS: TRadioButton;
     rbTimeStamp: TRadioButton;
     sePadding: TSpinEdit;
-    seSaveAvailScan: TFloatSpinEdit;
+    seSaveAvailScan: TSciEdit;
     seStopScans: TSpinEdit;
-    seStopTime: TFloatSpinEdit;
+    seStopTime: TSciEdit;
     gbSaveOptions: TGroupBox;
     gbFileOptions: TGroupBox;
     lblSaveScans: TLabel;
@@ -52,14 +47,10 @@ type
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: boolean);
     procedure FormCreate(Sender: TObject);
-    procedure rbasMSChange(Sender: TObject);
-    procedure rbasSChange(Sender: TObject);
     procedure rbFileCounterChange(Sender: TObject);
     procedure rbSaveAllScansChange(Sender: TObject);
     procedure rbSaveAvailScanChange(Sender: TObject);
     procedure rbSaveScansChange(Sender: TObject);
-    procedure rbStopMSChange(Sender: TObject);
-    procedure rbStopSChange(Sender: TObject);
     procedure rbTimeStampChange(Sender: TObject);
     procedure sePaddingChange(Sender: TObject);
     procedure seSaveAvailScanChange(Sender: TObject);
@@ -100,11 +91,12 @@ begin
       SaveCriteria := scAll;
 
     SpectrumNumber := seSaveScans.Value;
-    SaveTime := seSaveAvailScan.Value;
-    if rbasS.Checked then
-      SaveTimeUnits := tuSeconds
+    // Times are stored in seconds
+    if seSaveAvailScan.State = sesValid then
+      SaveTime := seSaveAvailScan.CanonicalValue
     else
-      SaveTimeUnits := tuMilliSeconds;
+      SaveTime := 1.0;
+    SaveTimeUnits := tuSeconds;
 
     StopCriteria := [scManual];
     if chbStopScans.Checked then
@@ -113,11 +105,11 @@ begin
       StopCriteria := StopCriteria + [scTime];
 
     StopCount := seStopScans.Value;
-    StopTime := seStopTime.Value;
-    if rbStopS.Checked then
-      StopTimeUnits := tuSeconds
+    if seStopTime.State = sesValid then
+      StopTime := seStopTime.CanonicalValue
     else
-      StopTimeUnits := tuMilliSeconds;
+      StopTime := 1.0;
+    StopTimeUnits := tuSeconds;
 
     FileFormat := TFileFormat(cbFileFormat.ItemIndex);
     SaveDir := deDirectory.Text;
@@ -139,21 +131,19 @@ begin
     scTimed: rbSaveAvailScan.Checked := True;
   end;
   seSaveScans.Value := Value.SpectrumNumber;
-  seSaveAvailScan.Value := Value.SaveTime;
-  case Value.SaveTimeUnits of
-    tuMilliSeconds: rbasMS.Checked := True;
-    tuSeconds: rbasS.Checked := True;
-  end;
+  if Value.SaveTimeUnits = tuMilliSeconds then
+    seSaveAvailScan.ValueAs['ms'] := Value.SaveTime
+  else
+    seSaveAvailScan.ValueAs['s'] := Value.SaveTime;
 
   chbStopScans.Checked := scCount in Value.StopCriteria;
   chbStopTime.Checked := scTime in Value.StopCriteria;
 
   seStopScans.Value := Value.StopCount;
-  seStopTime.Value := Value.StopTime;
-  case Value.StopTimeUnits of
-    tuMilliSeconds: rbStopMS.Checked := True;
-    tuSeconds: rbStopS.Checked := True;
-  end;
+  if Value.StopTimeUnits = tuMilliSeconds then
+    seStopTime.ValueAs['ms'] := Value.StopTime
+  else
+    seStopTime.ValueAs['s'] := Value.StopTime;
 
   cbFileFormat.ItemIndex := Integer(Value.FileFormat);
   deDirectory.Text := Value.SaveDir;
@@ -177,14 +167,10 @@ begin
   seSaveScans.Enabled := rbSaveScans.Checked;
 
   seSaveAvailScan.Enabled := rbSaveAvailScan.Checked;
-  rbasMS.Enabled := rbSaveAvailScan.Checked;
-  rbasS.Enabled := rbSaveAvailScan.Checked;
 
   seStopScans.Enabled := chbStopScans.Checked;
 
   seStopTime.Enabled := chbStopTime.Checked;
-  rbStopMS.Enabled := chbStopTime.Checked;
-  rbStopS.Enabled := chbStopTime.Checked;
 
   sePadding.Enabled := rbFileCounter.Checked;
 
@@ -214,16 +200,6 @@ begin
   GlobalWinRestorer.RestoreWin(Self, [svSize, svLocation, svState, svPanels]);
 end;
 
-procedure TSaveSpectraDlg.rbasMSChange(Sender: TObject);
-begin
-  UpdateUI(Sender);
-end;
-
-procedure TSaveSpectraDlg.rbasSChange(Sender: TObject);
-begin
-  UpdateUI(Sender);
-end;
-
 procedure TSaveSpectraDlg.rbFileCounterChange(Sender: TObject);
 begin
   UpdateUI(Sender);
@@ -240,16 +216,6 @@ begin
 end;
 
 procedure TSaveSpectraDlg.rbSaveScansChange(Sender: TObject);
-begin
-  UpdateUI(Sender);
-end;
-
-procedure TSaveSpectraDlg.rbStopMSChange(Sender: TObject);
-begin
-  UpdateUI(Sender);
-end;
-
-procedure TSaveSpectraDlg.rbStopSChange(Sender: TObject);
 begin
   UpdateUI(Sender);
 end;

@@ -51,13 +51,11 @@ type
     lblIntTime: TLabel;
     lblNoScans: TLabel;
     PageControl: TPageControl;
-    rboC: TRadioButton;
-    rbK: TRadioButton;
     seBoxcar: TSpinEdit;
     seIntTime: TSciEdit;
-    seTemp: TFloatSpinEdit;
+    seTemp: TSciEdit;
     seNoScans: TSpinEdit;
-    seUpdateinterval: TSpinEdit;
+    seUpdateinterval: TSciEdit;
     tsVersionInfo: TTabSheet;
     tsWavelength: TTabSheet;
     tsTEC: TTabSheet;
