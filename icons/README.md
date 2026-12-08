@@ -16,7 +16,7 @@ The other files in this folder are the earlier PNG/SVG images and the applicatio
 | 0 | `00_new.svg` | NewAction | Digit `icons/00_new_plot.svg` |
 | 1 | `01_open.svg` | OpenAction | Digit `icons/01_open.svg` |
 | 2 | `02_save.svg` | SaveAction | Digit `icons/02_save.svg` |
-| 3 | `03_save_as.svg` | SaveAsAction, SaveConfigureAction | Digit `icons/03_save_as.svg` |
+| 3 | `03_save_as.svg` | SaveAsAction, SaveConfigureAction | new (icon 2 with a pencil) |
 | 4 | `04_start_save.svg` | StartSaveAction | new |
 | 5 | `05_pause_save.svg` | PauseSaveAction | new |
 | 6 | `06_stop_save.svg` | StopSaveAction | new |
