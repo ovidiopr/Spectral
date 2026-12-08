@@ -52,13 +52,17 @@
 
 ## Technical Architecture
 
-The core logic is contained within the `SBDevices.pas` unit, which provides a high-level Object Pascal wrapper for the **SeaBreeze C API**.
+The hardware layer is a Lazarus package, `components/spectrometers`. It defines
+vendor-neutral spectrometer and driver classes with a background acquisition
+thread, software averaging, boxcar smoothing and electric dark correction.
+SeaBreeze is the first driver (`uSeaBreezeDriver`, on top of the `uSeaBreezeAPI`
+binding of the SeaBreeze C API); a simulated spectrometer is enabled with
+`--simulator`. The configuration dialog is a second package,
+`components/spectrometerdialogs`, where each driver adds its own pages.
 
 * **Language:** Object Pascal (Lazarus/Free Pascal)
-* **Backend:** SeaBreeze (v3.0+)
-* **Threading Model:** `TSBAcquireThread` manages a non-blocking internal loop for `SB_spectrometer_get_formatted_spectrum`.
-
-
+* **Backend:** SeaBreeze, from [ovidiopr/SeaBreeze](https://github.com/ovidiopr/SeaBreeze) (version in `SEABREEZE_VERSION`)
+* **Building:** see [BUILDING.md](BUILDING.md)
 
 ---
 
