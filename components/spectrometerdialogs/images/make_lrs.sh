@@ -1,0 +1,1 @@
+lazres ../spectrometerdialogs.lrs TSpectrometerConfigDialog.png TSpectrometerConfigDialog_150.png TSpectrometerConfigDialog_200.png

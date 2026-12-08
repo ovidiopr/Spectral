@@ -59,6 +59,8 @@ Thumbs.db
 *.so
 *.dylib
 *.lrs
+!components/spectrometers/spectrometers.lrs
+!components/spectrometerdialogs/spectrometerdialogs.lrs
 *.res
 *.compiled
 *.dbg

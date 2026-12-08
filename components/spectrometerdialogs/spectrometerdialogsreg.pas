@@ -6,7 +6,7 @@ unit SpectrometerDialogsReg;
 interface
 
 uses
-  Classes, uSpectrometerConfigDlg;
+  Classes, LResources, uSpectrometerConfigDlg;
 
 procedure Register;
 
@@ -16,5 +16,8 @@ procedure Register;
 begin
   RegisterComponents('Spectral', [TSpectrometerConfigDialog]);
 end;
+
+initialization
+  {$I spectrometerdialogs.lrs}
 
 end.

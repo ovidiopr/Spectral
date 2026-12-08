@@ -6,7 +6,7 @@ unit SpectrometersReg;
 interface
 
 uses
-  Classes, uSpectrometerManager;
+  Classes, LResources, uSpectrometerManager;
 
 procedure Register;
 
@@ -16,5 +16,8 @@ procedure Register;
 begin
   RegisterComponents('Spectral', [TSpectrometerManager]);
 end;
+
+initialization
+  {$I spectrometers.lrs}
 
 end.
