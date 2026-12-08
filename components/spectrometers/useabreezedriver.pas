@@ -647,6 +647,11 @@ begin
   begin
     SB_initialize();
     FInitialized := True;
+    // Show which copy of the library is in use, also when no device is connected
+    if ExtractFilePath(SeaBreezeLibraryFile) = '' then
+      DoMessage(smInfo, 'SeaBreeze: using ' + SeaBreezeLibraryFile + ' from the system library path')
+    else
+      DoMessage(smInfo, 'SeaBreeze: using ' + SeaBreezeLibraryFile);
   end;
 
   n := SB_probe_devices();
@@ -658,7 +663,7 @@ begin
   IDs := nil;
   SetLength(IDs, n);
   n := SB_get_device_ids(@IDs[0], n);
-  DoMessage(smInfo, Format('SeaBreeze: %d device(s) found (%s)', [n, SeaBreezeLibraryFile]));
+  DoMessage(smInfo, Format('SeaBreeze: %d device(s) found', [n]));
 
   for i := 0 to n - 1 do
   begin
