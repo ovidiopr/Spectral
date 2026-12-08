@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="Spectrometers"/>
+    <Type Value="RunAndDesignTime"/>
+    <Author Value="Ovidio Y. Peña Rodríguez"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="Spectrometer hardware layer of Spectral: vendor-neutral classes, SeaBreeze driver and simulator"/>
+    <License Value="GNU General Public License v3"/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="uspectrometer.pas"/>
+        <UnitName Value="uSpectrometer"/>
+      </Item>
+      <Item>
+        <Filename Value="uspectrometermanager.pas"/>
+        <UnitName Value="uSpectrometerManager"/>
+      </Item>
+      <Item>
+        <Filename Value="useabreezeapi.pas"/>
+        <UnitName Value="uSeaBreezeAPI"/>
+      </Item>
+      <Item>
+        <Filename Value="useabreezedriver.pas"/>
+        <UnitName Value="uSeaBreezeDriver"/>
+      </Item>
+      <Item>
+        <Filename Value="usimspectrometer.pas"/>
+        <UnitName Value="uSimSpectrometer"/>
+      </Item>
+      <Item>
+        <Filename Value="spectrometersreg.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="SpectrometersReg"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="FCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>
