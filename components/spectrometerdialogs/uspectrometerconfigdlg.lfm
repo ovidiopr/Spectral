@@ -1,0 +1,38 @@
+object SpectrometerConfigForm: TSpectrometerConfigForm
+  Left = 400
+  Height = 600
+  Top = 150
+  Width = 480
+  BorderStyle = bsDialog
+  Caption = 'Spectrometer configuration'
+  ClientHeight = 600
+  ClientWidth = 480
+  OnCloseQuery = FormCloseQuery
+  Position = poMainFormCenter
+  LCLVersion = '4.8.0.0'
+  object PageControl: TPageControl
+    Left = 6
+    Height = 548
+    Top = 6
+    Width = 468
+    Align = alClient
+    BorderSpacing.Around = 6
+    TabOrder = 0
+  end
+  object ButtonPanel: TButtonPanel
+    Left = 6
+    Height = 34
+    Top = 560
+    Width = 468
+    OKButton.Name = 'OKButton'
+    OKButton.DefaultCaption = True
+    HelpButton.Name = 'HelpButton'
+    HelpButton.DefaultCaption = True
+    CloseButton.Name = 'CloseButton'
+    CloseButton.DefaultCaption = True
+    CancelButton.Name = 'CancelButton'
+    CancelButton.DefaultCaption = True
+    TabOrder = 1
+    ShowButtons = [pbOK, pbCancel]
+  end
+end

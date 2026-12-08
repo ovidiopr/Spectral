@@ -33,6 +33,8 @@ type
   private
     FDeviceID: clong;
     FFeatures: TSeaBreezeFeatures;
+    FTECEnabled: Boolean;
+    FTECSetPoint: Double;
     function GetEEPROMSlot(Slot: Integer): String;
     function ReadCoefficients(FeatureID: clong; IsStrayLight: Boolean): DoubleArray;
   protected
@@ -65,6 +67,9 @@ type
     property DeviceID: clong read FDeviceID;
     property Features: TSeaBreezeFeatures read FFeatures;
     property EEPROMSlot[Slot: Integer]: String read GetEEPROMSlot;
+    // Last cooler state written by this program; the set point is NaN until one is written
+    property TECEnabled: Boolean read FTECEnabled;
+    property TECSetPoint: Double read FTECSetPoint;
   end;
 
   TSeaBreezeDriver = class(TSpectrometerDriver)
@@ -80,6 +85,7 @@ type
     class function DriverName: String; override;
     function Available: Boolean; override;
     function LoadError: String; override;
+    function LibraryFile: String; override;
     procedure HardReset; override;
   end;
 
@@ -158,6 +164,8 @@ begin
   inherited Create(ADriver);
   FDeviceID := ADeviceID;
   FFeatures := AFeatures;
+  FTECEnabled := False;
+  FTECSetPoint := NaN;
 
   Err := 0;
   FillChar(Buf, SizeOf(Buf), 0);
@@ -498,6 +506,7 @@ begin
     UnlockIO;
   end;
   Result := Err = SB_ERROR_SUCCESS;
+  if Result then FTECSetPoint := Value;
 end;
 
 function TSeaBreezeSpectrometer.SetTECEnabled(Value: Boolean): Boolean;
@@ -514,6 +523,7 @@ begin
     UnlockIO;
   end;
   Result := Err = SB_ERROR_SUCCESS;
+  if Result then FTECEnabled := Value;
 end;
 
 function TSeaBreezeSpectrometer.SetShutterOpen(Value: Boolean): Boolean;
@@ -603,6 +613,11 @@ end;
 function TSeaBreezeDriver.LoadError: String;
 begin
   Result := SeaBreezeLoadError;
+end;
+
+function TSeaBreezeDriver.LibraryFile: String;
+begin
+  Result := SeaBreezeLibraryFile;
 end;
 
 procedure TSeaBreezeDriver.CloseDevices;

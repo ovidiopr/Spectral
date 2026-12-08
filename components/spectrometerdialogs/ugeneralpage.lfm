@@ -1,0 +1,309 @@
+inherited GeneralPage: TGeneralPage
+  object gbDevice: TGroupBox
+    Left = 4
+    Height = 100
+    Top = 4
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    Caption = 'Device'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 0
+    object lblModelTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = 'Model:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblModel: TLabel
+      Left = 164
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblSerialTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 35
+      Width = 150
+      Caption = 'Serial number:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblSerial: TLabel
+      Left = 164
+      Height = 23
+      Top = 35
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblHardwareTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 64
+      Width = 150
+      Caption = 'Hardware revision:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblHardware: TLabel
+      Left = 164
+      Height = 23
+      Top = 64
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblFirmwareTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 93
+      Width = 150
+      Caption = 'Firmware revision:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblFirmware: TLabel
+      Left = 164
+      Height = 23
+      Top = 93
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblPixelsTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 122
+      Width = 150
+      Caption = 'Pixels:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblPixels: TLabel
+      Left = 164
+      Height = 23
+      Top = 122
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblRangeTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 151
+      Width = 150
+      Caption = 'Wavelength range:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblRange: TLabel
+      Left = 164
+      Height = 23
+      Top = 151
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblDriverTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 180
+      Width = 150
+      Caption = 'Driver:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblDriver: TLabel
+      Left = 164
+      Height = 23
+      Top = 180
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblLibraryTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 209
+      Width = 150
+      Caption = 'Library:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblLibrary: TLabel
+      Left = 164
+      Height = 23
+      Top = 209
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ShowHint = True
+      ParentShowHint = False
+      ParentColor = False
+    end
+  end
+  object gbAcquisition: TGroupBox
+    Left = 4
+    Height = 100
+    Top = 260
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    Caption = 'Acquisition'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    object lblIntTime: TLabel
+      Left = 6
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = 'Integration time:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object seIntTime: TSciEdit
+      Left = 164
+      Height = 23
+      Hint = 'Time [s] (Equivalents: min, h, d)'
+      Top = 6
+      Width = 240
+      Text = '100.00 ms'
+      UnitFamily = ufTime
+      TrackBarFactor = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+    end
+    object lblNoScans: TLabel
+      Left = 6
+      Height = 23
+      Top = 35
+      Width = 150
+      Caption = 'Scans to average:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object seNoScans: TSpinEdit
+      Left = 164
+      Height = 23
+      Top = 35
+      Width = 240
+      Alignment = taRightJustify
+      MaxValue = 1000
+      MinValue = 1
+      TabOrder = 1
+      Value = 1
+    end
+    object lblBoxcar: TLabel
+      Left = 6
+      Height = 23
+      Top = 64
+      Width = 150
+      Caption = 'Boxcar width:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object seBoxcar: TSpinEdit
+      Left = 164
+      Height = 23
+      Top = 64
+      Width = 240
+      Alignment = taRightJustify
+      MaxValue = 100
+      MinValue = 0
+      TabOrder = 2
+      Value = 0
+    end
+    object chbStrobe: TCheckBox
+      Left = 6
+      Height = 19
+      Top = 93
+      Width = 150
+      Caption = 'Strobe lamp enabled'
+      TabOrder = 3
+    end
+    object chbDark: TCheckBox
+      Left = 164
+      Height = 19
+      Top = 93
+      Width = 150
+      Caption = 'Correct electric dark'
+      TabOrder = 4
+    end
+  end
+  object gbTrigger: TGroupBox
+    Left = 4
+    Height = 100
+    Top = 400
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    Caption = 'Trigger'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 2
+    object lblTrigger: TLabel
+      Left = 6
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = 'Trigger mode:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object cbTriggerMode: TComboBox
+      Left = 164
+      Height = 23
+      Top = 6
+      Width = 240
+      ItemHeight = 15
+      ItemIndex = 0
+      Items.Strings = (
+        'Normal (free run)'
+        'Software trigger'
+        'External synchronization'
+        'External hardware trigger'
+      )
+      Style = csDropDownList
+      TabOrder = 0
+      Text = 'Normal (free run)'
+    end
+  end
+end

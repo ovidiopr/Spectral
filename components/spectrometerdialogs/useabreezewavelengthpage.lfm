@@ -1,0 +1,154 @@
+inherited SeaBreezeWavelengthPage: TSeaBreezeWavelengthPage
+  object gbCoefficients: TGroupBox
+    Left = 4
+    Height = 100
+    Top = 4
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    Caption = 'Calibration coefficients'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 0
+    object lblC0: TLabel
+      Left = 6
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = 'Intercept (C0):'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object edC0: TEdit
+      Left = 164
+      Height = 23
+      Top = 6
+      Width = 240
+      Alignment = taRightJustify
+      TabOrder = 0
+    end
+    object lblC1: TLabel
+      Left = 6
+      Height = 23
+      Top = 35
+      Width = 150
+      Caption = 'First coefficient (C1):'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object edC1: TEdit
+      Left = 164
+      Height = 23
+      Top = 35
+      Width = 240
+      Alignment = taRightJustify
+      TabOrder = 1
+    end
+    object lblC2: TLabel
+      Left = 6
+      Height = 23
+      Top = 64
+      Width = 150
+      Caption = 'Second coefficient (C2):'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object edC2: TEdit
+      Left = 164
+      Height = 23
+      Top = 64
+      Width = 240
+      Alignment = taRightJustify
+      TabOrder = 2
+    end
+    object lblC3: TLabel
+      Left = 6
+      Height = 23
+      Top = 93
+      Width = 150
+      Caption = 'Third coefficient (C3):'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object edC3: TEdit
+      Left = 164
+      Height = 23
+      Top = 93
+      Width = 240
+      Alignment = taRightJustify
+      TabOrder = 3
+    end
+    object lblRangeTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 122
+      Width = 150
+      Caption = 'Wavelength range:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblRange: TLabel
+      Left = 164
+      Height = 23
+      Top = 122
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 4
+    Height = 37
+    Top = 200
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    BevelOuter = bvNone
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    object btnWrite: TButton
+      Left = 6
+      Height = 25
+      Top = 6
+      Width = 150
+      AutoSize = True
+      Caption = 'Write to spectrometer'
+      OnClick = btnWriteClick
+      TabOrder = 0
+    end
+    object btnReload: TButton
+      Left = 170
+      Height = 25
+      Top = 6
+      Width = 150
+      AutoSize = True
+      Caption = 'Reload from spectrometer'
+      OnClick = btnReloadClick
+      TabOrder = 1
+    end
+  end
+  object lblNote: TLabel
+    Left = 4
+    Height = 45
+    Top = 260
+    Width = 412
+    Align = alTop
+    BorderSpacing.Around = 4
+    Caption = 'The coefficients convert the pixel number into wavelength (nm). Writing them changes the calibration stored in the spectrometer; the previous values are saved first to the calibration folder of the application settings.'
+    ParentColor = False
+    WordWrap = True
+  end
+end

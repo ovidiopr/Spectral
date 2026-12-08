@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="SpectrometerDialogs"/>
+    <Type Value="RunAndDesignTime"/>
+    <Author Value="Ovidio Y. Peña Rodríguez"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="Spectrometer configuration dialog of Spectral, with pages supplied by the drivers"/>
+    <License Value="GNU General Public License v3"/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="uspectrometerpage.pas"/>
+        <UnitName Value="uSpectrometerPage"/>
+        <ResourceBaseClass Value="Frame"/>
+      </Item>
+      <Item>
+        <Filename Value="ugeneralpage.pas"/>
+        <UnitName Value="uGeneralPage"/>
+        <ResourceBaseClass Value="Frame"/>
+      </Item>
+      <Item>
+        <Filename Value="uspectrometerconfigdlg.pas"/>
+        <UnitName Value="uSpectrometerConfigDlg"/>
+        <ResourceBaseClass Value="Form"/>
+      </Item>
+      <Item>
+        <Filename Value="useabreezewavelengthpage.pas"/>
+        <UnitName Value="uSeaBreezeWavelengthPage"/>
+        <ResourceBaseClass Value="Frame"/>
+      </Item>
+      <Item>
+        <Filename Value="useabreezetecpage.pas"/>
+        <UnitName Value="uSeaBreezeTECPage"/>
+        <ResourceBaseClass Value="Frame"/>
+      </Item>
+      <Item>
+        <Filename Value="useabreezecalibrationpage.pas"/>
+        <UnitName Value="uSeaBreezeCalibrationPage"/>
+        <ResourceBaseClass Value="Frame"/>
+      </Item>
+      <Item>
+        <Filename Value="useabreezepages.pas"/>
+        <UnitName Value="uSeaBreezePages"/>
+      </Item>
+      <Item>
+        <Filename Value="spectrometerdialogsreg.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="SpectrometerDialogsReg"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="LazScience"/>
+      </Item>
+      <Item>
+        <PackageName Value="Spectrometers"/>
+        <DefaultFilename Value="..\spectrometers\spectrometers.lpk" Prefer="True"/>
+      </Item>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

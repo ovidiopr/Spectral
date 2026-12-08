@@ -1,0 +1,132 @@
+inherited SeaBreezeTECPage: TSeaBreezeTECPage
+  object gbCooler: TGroupBox
+    Left = 4
+    Height = 100
+    Top = 4
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    Caption = 'Cooler'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 0
+    object lblSetPoint: TLabel
+      Left = 6
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = 'Set point:'
+      Layout = tlCenter
+      Hint = 'Leave it empty to keep the current set point'
+      ParentShowHint = False
+      ShowHint = True
+      ParentColor = False
+    end
+    object seSetPoint: TSciEdit
+      Left = 164
+      Height = 23
+      Hint = 'Temperature [K] (Equivalents: °C, °F, °R)'
+      Top = 6
+      Width = 240
+      Text = ''
+      UnitFamily = ufTemperature
+      PreferredUnits = '°C'
+      TrackBarFactor = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+    end
+    object chbTEC: TCheckBox
+      Left = 6
+      Height = 19
+      Top = 35
+      Width = 150
+      Caption = 'Cooler enabled'
+      OnChange = chbTECChange
+      TabOrder = 1
+    end
+  end
+  object gbTemperature: TGroupBox
+    Left = 4
+    Height = 100
+    Top = 120
+    Width = 412
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Around = 4
+    Caption = 'Temperature'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    object lblTempTxt: TLabel
+      Left = 6
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = 'Detector temperature:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object lblTemp: TLabel
+      Left = 164
+      Height = 23
+      Top = 6
+      Width = 150
+      Caption = '-'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object chbAutoUpdate: TCheckBox
+      Left = 6
+      Height = 19
+      Top = 35
+      Width = 150
+      Caption = 'Update every'
+      OnChange = chbAutoUpdateChange
+      TabOrder = 0
+    end
+    object seInterval: TSciEdit
+      Left = 164
+      Height = 23
+      Hint = 'Time [s] (Equivalents: min, h, d)'
+      Top = 35
+      Width = 240
+      Text = '1.0000 s'
+      UnitFamily = ufTime
+      OnUserEdit = seIntervalUserEdit
+      TrackBarFactor = 2
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+    end
+    object btnReadNow: TButton
+      Left = 6
+      Height = 25
+      Top = 64
+      Width = 150
+      AutoSize = True
+      Caption = 'Read now'
+      OnClick = btnReadNowClick
+      TabOrder = 2
+    end
+  end
+  object Timer: TTimer
+    Enabled = False
+    OnTimer = TimerTimer
+    Left = 360
+    Top = 240
+  end
+end

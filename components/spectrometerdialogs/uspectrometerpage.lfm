@@ -1,0 +1,11 @@
+object SpectrometerPage: TSpectrometerPage
+  Left = 0
+  Height = 320
+  Top = 0
+  Width = 420
+  ClientHeight = 320
+  ClientWidth = 420
+  TabOrder = 0
+  DesignLeft = 400
+  DesignTop = 200
+end

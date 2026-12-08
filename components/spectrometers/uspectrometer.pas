@@ -167,6 +167,8 @@ type
     // True when the vendor library (if any) could be loaded
     function Available: Boolean; virtual;
     function LoadError: String; virtual;
+    // Full path of the vendor library in use, empty when there is none
+    function LibraryFile: String; virtual;
     procedure Refresh;
     procedure HardReset; virtual;
     procedure DoMessage(Level: TSpectrometerMessageType; const Msg: String);
@@ -876,6 +878,11 @@ begin
 end;
 
 function TSpectrometerDriver.LoadError: String;
+begin
+  Result := '';
+end;
+
+function TSpectrometerDriver.LibraryFile: String;
 begin
   Result := '';
 end;

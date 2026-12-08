@@ -1,0 +1,14 @@
+inherited SeaBreezeCalibrationPage: TSeaBreezeCalibrationPage
+  object memCalibration: TMemo
+    Left = 4
+    Height = 312
+    Top = 4
+    Width = 412
+    Align = alClient
+    BorderSpacing.Around = 4
+    ReadOnly = True
+    ScrollBars = ssAutoBoth
+    TabOrder = 0
+    WordWrap = False
+  end
+end
