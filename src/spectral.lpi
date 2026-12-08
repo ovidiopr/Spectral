@@ -116,21 +116,25 @@
         <Mode0 Name="default"/>
       </Modes>
     </RunParams>
-    <RequiredPackages Count="4">
+    <RequiredPackages Count="5">
       <Item1>
-        <PackageName Value="bgracontrols"/>
+        <PackageName Value="Spectrometers"/>
+        <DefaultFilename Value="..\components\spectrometers\spectrometers.lpk" Prefer="True"/>
       </Item1>
       <Item2>
-        <PackageName Value="RunTimeTypeInfoControls"/>
+        <PackageName Value="bgracontrols"/>
       </Item2>
       <Item3>
-        <PackageName Value="TAChartLazarusPkg"/>
+        <PackageName Value="RunTimeTypeInfoControls"/>
       </Item3>
       <Item4>
-        <PackageName Value="LCL"/>
+        <PackageName Value="TAChartLazarusPkg"/>
       </Item4>
+      <Item5>
+        <PackageName Value="LCL"/>
+      </Item5>
     </RequiredPackages>
-    <Units Count="11">
+    <Units Count="10">
       <Unit0>
         <Filename Value="spectral.pas"/>
         <IsPartOfProject Value="True"/>
@@ -144,61 +148,56 @@
         <UnitName Value="uMain"/>
       </Unit1>
       <Unit2>
-        <Filename Value="sbdevices.pas"/>
-        <IsPartOfProject Value="True"/>
-        <UnitName Value="SBDevices"/>
-      </Unit2>
-      <Unit3>
         <Filename Value="spectra.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="Spectra"/>
-      </Unit3>
-      <Unit4>
+      </Unit2>
+      <Unit3>
         <Filename Value="spttypes.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="SptTypes"/>
-      </Unit4>
-      <Unit5>
+      </Unit3>
+      <Unit4>
         <Filename Value="restore.pas"/>
         <IsPartOfProject Value="True"/>
-      </Unit5>
-      <Unit6>
+      </Unit4>
+      <Unit5>
         <Filename Value="measurements.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="Measurements"/>
-      </Unit6>
-      <Unit7>
+      </Unit5>
+      <Unit6>
         <Filename Value="uconfigdlg.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="ConfigurationDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="UConfigDlg"/>
-      </Unit7>
-      <Unit8>
+      </Unit6>
+      <Unit7>
         <Filename Value="urangedlg.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="RangeDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="URangeDlg"/>
-      </Unit8>
-      <Unit9>
+      </Unit7>
+      <Unit8>
         <Filename Value="usavespectradlg.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="SaveSpectraDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="USaveSpectraDlg"/>
-      </Unit9>
-      <Unit10>
+      </Unit8>
+      <Unit9>
         <Filename Value="uabout.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="AboutBox"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uAbout"/>
-      </Unit10>
+      </Unit9>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

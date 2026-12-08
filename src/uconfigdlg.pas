@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ButtonPanel,
-  ComCtrls, Spin, StdCtrls, ValEdit, Buttons, SBDevices, SptTypes;
+  ComCtrls, Spin, StdCtrls, ValEdit, Buttons, uSpectrometer, SptTypes;
 
 type
 
@@ -75,15 +75,15 @@ type
     //procedure btnUpdateCalClick(Sender: TObject);
   private
     { private declarations }
-    FSpectrometer: TSBSpectrometer;
-    function GetSpectrometer: TSBSpectrometer;
+    FSpectrometer: TSpectrometer;
+    function GetSpectrometer: TSpectrometer;
     function GetIntegrationTime: DWord;
     function GetScansToAverage: Word;
     function GetBoxcarWidth: Byte;
     function GetStrobeLampEnabled: Boolean;
     function GetElectricDarkEnabled: Boolean;
     function GetTriggerMode: Integer;
-    procedure SetSpectrometer(Value: TSBSpectrometer);
+    procedure SetSpectrometer(Value: TSpectrometer);
     procedure SetIntegrationTime(Value: DWord);
     procedure SetScansToAverage(Value: Word);
     procedure SetBoxcarWidth(Value: Byte);
@@ -94,7 +94,7 @@ type
     procedure LoadWavelengthCalibration;
   public
     { public declarations }
-    property Spectrometer: TSBSpectrometer read GetSpectrometer write SetSpectrometer;
+    property Spectrometer: TSpectrometer read GetSpectrometer write SetSpectrometer;
     property IntegrationTime: DWord read GetIntegrationTime write SetIntegrationTime;
     property ScansToAverage: Word read GetScansToAverage write SetScansToAverage;
     property BoxcarWidth: Byte read GetBoxcarWidth write SetBoxcarWidth;
@@ -163,7 +163,7 @@ end;
 //  end;
 //end;
 
-function TConfigurationDlg.GetSpectrometer: TSBSpectrometer;
+function TConfigurationDlg.GetSpectrometer: TSpectrometer;
 begin
   Result := FSpectrometer;
 end;
@@ -201,7 +201,7 @@ begin
   Result := cbTriggerMode.ItemIndex;
 end;
 
-procedure TConfigurationDlg.SetSpectrometer(Value: TSBSpectrometer);
+procedure TConfigurationDlg.SetSpectrometer(Value: TSpectrometer);
 begin
   FSpectrometer := Value;
 
@@ -219,7 +219,7 @@ begin
   lblModel.Caption := FSpectrometer.DeviceName;
   lblSerial.Caption := FSpectrometer.SerialNumber;
   lblHardRev.Caption := FSpectrometer.HardwareRevision;
-  lblSoftRev.Caption := FSpectrometer.SoftwareRevision;
+  lblSoftRev.Caption := FSpectrometer.FirmwareRevision;
 end;
 
 procedure TConfigurationDlg.SetIntegrationTime(Value: DWord);

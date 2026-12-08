@@ -7,8 +7,10 @@ interface
 uses LCLIntf, LCLType, SysUtils, Classes, Graphics, Forms, Controls, Menus,
   Dialogs, Buttons, ExtCtrls, ComCtrls, TAGraph, TAChartUtils, TATools, ClipBrd,
   ActnList, StdCtrls, Spin, FileUtil, Restore, LazFileUtils, RTTIGrids,
-  TAChartAxis, SptTypes, SBDevices, URangeDlg, UConfigDlg, USaveSpectraDlg,
-  Measurements;
+  TAChartAxis, SptTypes, uSpectrometer, uSpectrometerManager, URangeDlg,
+  UConfigDlg, USaveSpectraDlg, Measurements,
+  // Driver units register themselves when linked
+  uSeaBreezeDriver, uSimSpectrometer;
 
 type
   { TfrmSpectral }
@@ -245,10 +247,10 @@ type
     procedure TransmittanceActionExecute(Sender: TObject);
     procedure TransmittanceActionUpdate(Sender: TObject);
 
-    procedure HandleSBMessages(Level: TSBMessageType; const Msg: String);
+    procedure HandleSpectrometerMessages(Level: TSpectrometerMessageType; const Msg: String);
   private
     { Private declarations }
-    FSBInterface: TSBInterface;
+    FManager: TSpectrometerManager;
     FMeasurements: TMeasurementList;
     FMeasurementFileName: TFileName;
     FSaveState: TSaveState;
@@ -326,11 +328,11 @@ begin
   chbElectricDark.Enabled := SpectrometerFound and (ActiveMeasurement <> nil);// and (not ActiveMeasurement.Active);
 end;
 
-procedure TfrmSpectral.HandleSBMessages(Level: TSBMessageType; const Msg: String);
+procedure TfrmSpectral.HandleSpectrometerMessages(Level: TSpectrometerMessageType; const Msg: String);
 begin
   MemoLog.Lines.Add(Format('[%s] %s', [TimeToStr(Now), Msg]));
 
-  if Level = sbmError then
+  if Level = smError then
     MessageDlg('Critical Error: ' + Msg, mtError, [mbOK], 0);
 end;
 
@@ -360,7 +362,7 @@ end;
 
 function TfrmSpectral.GetSpectrometerFound: Boolean;
 begin
-  Result := FSBInterface.NoSpectrometers > 0;
+  Result := FManager.Count > 0;
 end;
 
 function TfrmSpectral.GetValidBackground: Boolean;
@@ -489,9 +491,10 @@ begin
   GlobalWinRestorer := TWinRestorer.create(GetIniName, WHATSAVE_ALL);
   GlobalWinRestorer.RestoreWin(Self, [svSize, svLocation, svState, svPanels]);
 
-  // Initialize SeaBreeze
-  FSBInterface := TSBInterface.Create;
-  FSBInterface.OnSBMessage := @HandleSBMessages;
+  // Spectrometer drivers; --simulator adds a simulated device
+  FManager := TSpectrometerManager.Create(Self);
+  FManager.SimulatorEnabled := Application.HasOption('simulator');
+  FManager.OnMessage := @HandleSpectrometerMessages;
 
   // Initialize the list of measurements
   FMeasurements := TMeasurementList.Create;
@@ -521,7 +524,7 @@ begin
 
   // Shut down hardware and free the interface
   // This stops all background threads safely
-  FreeAndNil(FSBInterface);
+  FreeAndNil(FManager);
 end;
 
 procedure TfrmSpectral.FormShow(Sender: TObject);
@@ -985,17 +988,17 @@ begin
   FMeasurements.Clear;
   TabControl.Tabs.Clear;
 
-  FSBInterface.HardReset;
+  FManager.HardReset;
 
   // Build new measurement objects
-  for i := 0 to FSBInterface.NoSpectrometers - 1 do
+  for i := 0 to FManager.Count - 1 do
   begin
     NewMeas := TMeasurement.Create(MainPlot);
-    NewMeas.AddAcquisition(FSBInterface.Spectrometers[i]);
+    NewMeas.AddAcquisition(FManager.Spectrometers[i]);
 
     FMeasurements.Add(NewMeas);
 
-    TabControl.Tabs.Add(Format('Spec %d (%s)', [i, FSBInterface.Spectrometers[i].SerialNumber]));
+    TabControl.Tabs.Add(Format('Spec %d (%s)', [i, FManager.Spectrometers[i].SerialNumber]));
   end;
 
   if SpectrometerFound then

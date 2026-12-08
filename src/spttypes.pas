@@ -5,7 +5,7 @@ unit SptTypes;
 interface
 
 uses
-  Classes, SysUtils;
+  Classes, SysUtils, uSpectrometer;
 
 type
   PByte  = ^Byte;
@@ -15,15 +15,15 @@ type
   PSingle  = ^Single;
 
   ByteArray = Array of Byte;
-  LongIntArray = Array of LongInt;
-  DoubleArray = Array of Double;
+  // Shared with the spectrometers package so the arrays stay assignment-compatible
+  LongIntArray = uSpectrometer.LongIntArray;
+  DoubleArray = uSpectrometer.DoubleArray;
 
   TSptData = Array [0..1] of DoubleArray;
 
   TSaveState = (ssUnconfigured, ssConfigured, ssRunning, ssPaused);
   TDataType = (dtScope, dtScopeBgnd, dtAbsorbance, dtTransmittance, dtReflectance, dtIrradiance, dtRaman);
 
-  TSBMessageType = (sbmInfo, sbmWarning, sbmError);
 const
   DataTypeNames: Array[0..6] of String = ('Scope', 'Scope - Background', 'Absorbance',
                                           'Transmittance', 'Reflectance', 'Irradiance', 'Raman') ;

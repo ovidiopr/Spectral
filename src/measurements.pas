@@ -7,7 +7,7 @@ interface
 
 uses
   Classes, SysUtils, ExtCtrls, Math, TASeries, TAGraph, fgl, SptTypes,
-  SBDevices, Spectra, Dialogs, DateUtils, Graphics, TAChartUtils, SyncObjs;
+  uSpectrometer, Spectra, Dialogs, DateUtils, Graphics, TAChartUtils, SyncObjs;
 
 const
   SNAPSHOT_COLORS: array[0..12] of TColor = (clRed, clBlue, clGreen, clOlive,
@@ -131,7 +131,7 @@ type
 
     FSerie: TLineSeries;
     FTimer: TTimer;
-    FSpectrometer: TSBSpectrometer;
+    FSpectrometer: TSpectrometer;
     FDataType: TDataType;
     FSpectrum: TSpectrum;
     FBackground: TSpectrum;
@@ -149,7 +149,7 @@ type
     function GetFmtSpectrum(DataType: TDataType): TSpectrum;
 
     procedure SetActive(Value: Boolean);
-    procedure SetSpectrometer(Value: TSBSpectrometer);
+    procedure SetSpectrometer(Value: TSpectrometer);
     procedure UpdateDarkPixelCache;
     procedure SetIntegrationTime(Value: DWord);
     procedure SetScansToAverage(Value: Word);
@@ -165,13 +165,13 @@ type
   public
     { Public declarations }
     {@exclude}
-    constructor Create(Spectrometer: TSBSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte); overload;
+    constructor Create(Spectrometer: TSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte); overload;
     {@exclude}
-    constructor Create(Spectrometer: TSBSpectrometer; IntegrationTime: DWord; ScansToAverage: Word); overload;
+    constructor Create(Spectrometer: TSpectrometer; IntegrationTime: DWord; ScansToAverage: Word); overload;
     {@exclude}
-    constructor Create(Spectrometer: TSBSpectrometer; IntegrationTime: DWord); overload;
+    constructor Create(Spectrometer: TSpectrometer; IntegrationTime: DWord); overload;
     {@exclude}
-    constructor Create(Spectrometer: TSBSpectrometer); overload;
+    constructor Create(Spectrometer: TSpectrometer); overload;
     {@exclude}
     destructor  Destroy; override;
 
@@ -198,7 +198,7 @@ type
 
     property Active: Boolean read GetActive write SetActive;
 
-    property Spectrometer: TSBSpectrometer read FSpectrometer write SetSpectrometer;
+    property Spectrometer: TSpectrometer read FSpectrometer write SetSpectrometer;
 
     property Spectrum: TSpectrum read FSpectrum;
     property Background: TSpectrum read FBackground;
@@ -275,8 +275,8 @@ type
     property Acquisition: TAcquisition read GetAcquisition write SetAcquisition;
     property ReadyToSave: Boolean read ValidateSaveConfig;
 
-    procedure AddAcquisition(Spectrometer: TSBSpectrometer); overload;
-    procedure AddAcquisition(Spectrometer: TSBSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte); overload;
+    procedure AddAcquisition(Spectrometer: TSpectrometer); overload;
+    procedure AddAcquisition(Spectrometer: TSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte); overload;
     procedure ClearAcquisition;
 
     property Chart: TChart read GetChart write SetChart;
@@ -542,7 +542,7 @@ end;
 //*****************************************************************************/
 //* Implementation of 'TAcquisition'                                          */
 //*****************************************************************************/
-constructor TAcquisition.Create(Spectrometer: TSBSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte); overload;
+constructor TAcquisition.Create(Spectrometer: TSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte); overload;
 begin
   FTimer := TTimer.Create(nil);
   FTimer.Enabled := False;
@@ -569,17 +569,17 @@ begin
   FLastSaveTime := 0;
 end;
 
-constructor TAcquisition.Create(Spectrometer: TSBSpectrometer; IntegrationTime: DWord; ScansToAverage: Word); overload;
+constructor TAcquisition.Create(Spectrometer: TSpectrometer; IntegrationTime: DWord; ScansToAverage: Word); overload;
 begin
   Create(Spectrometer, IntegrationTime, ScansToAverage, 0);
 end;
 
-constructor TAcquisition.Create(Spectrometer: TSBSpectrometer; IntegrationTime: DWord); overload;
+constructor TAcquisition.Create(Spectrometer: TSpectrometer; IntegrationTime: DWord); overload;
 begin
   Create(Spectrometer, IntegrationTime, 1, 0);
 end;
 
-constructor TAcquisition.Create(Spectrometer: TSBSpectrometer); overload;
+constructor TAcquisition.Create(Spectrometer: TSpectrometer); overload;
 begin
   Create(Spectrometer, 100000, 1, 0);
 end;
@@ -769,7 +769,7 @@ begin
   end;
 end;
 
-procedure TAcquisition.SetSpectrometer(Value: TSBSpectrometer);
+procedure TAcquisition.SetSpectrometer(Value: TSpectrometer);
 begin
   FSpectrometer := Value;
   UpdateDarkPixelCache;
@@ -782,7 +782,7 @@ var
 begin
   if FSpectrometer = nil then Exit;
 
-  SetLength(FIsDarkPixel, FSpectrometer.PixelNumber);
+  SetLength(FIsDarkPixel, FSpectrometer.PixelCount);
   for i := 0 to High(FIsDarkPixel) do FIsDarkPixel[i] := False;
 
   DPIdx := FSpectrometer.DarkPixelIndices;
@@ -993,7 +993,7 @@ begin
   end;
 end;
 
-procedure TMeasurement.AddAcquisition(Spectrometer: TSBSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte);
+procedure TMeasurement.AddAcquisition(Spectrometer: TSpectrometer; IntegrationTime: DWord; ScansToAverage: Word; BoxcarWidth: Byte);
 begin
   ClearAcquisition; // Ensure we only ever have one
 
@@ -1006,7 +1006,7 @@ begin
     FChart.AddSeries(FAcquisition.Serie);
 end;
 
-procedure TMeasurement.AddAcquisition(Spectrometer: TSBSpectrometer);
+procedure TMeasurement.AddAcquisition(Spectrometer: TSpectrometer);
 begin
   AddAcquisition(Spectrometer, 100000, 1, 0);
 end;
