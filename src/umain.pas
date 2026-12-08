@@ -7,7 +7,7 @@ interface
 uses LCLIntf, LCLType, SysUtils, Classes, Graphics, Forms, Controls, Menus,
   Dialogs, Buttons, ExtCtrls, ComCtrls, TAGraph, TAChartUtils, TATools, ClipBrd,
   ActnList, StdCtrls, Spin, FileUtil, Restore, LazFileUtils, RTTIGrids,
-  TAChartAxis, SptTypes, uSpectrometer, uSpectrometerManager, URangeDlg,
+  TAChartAxis, uSciEdit, SptTypes, uSpectrometer, uSpectrometerManager, URangeDlg,
   UConfigDlg, USaveSpectraDlg, Measurements,
   // Driver units register themselves when linked
   uSeaBreezeDriver, uSimSpectrometer;
@@ -25,12 +25,9 @@ type
     StartSaveAllItem: TMenuItem;
     StopSaveAllItem: TMenuItem;
     RefreshItem: TMenuItem;
-    pnlIntTimeUnits: TPanel;
-    rbIntTimeMS: TRadioButton;
-    rbIntTimeS: TRadioButton;
     seBoxcar: TSpinEdit;
     seAverageScans: TSpinEdit;
-    seIntTime: TFloatSpinEdit;
+    seIntTime: TSciEdit;
     StopSaveAllAction: TAction;
     StartSaveAllAction: TAction;
     btnAbsorbance: TToolButton;
@@ -203,8 +200,6 @@ type
     procedure PauseSaveActionUpdate(Sender: TObject);
     procedure RamanActionExecute(Sender: TObject);
     procedure RamanActionUpdate(Sender: TObject);
-    procedure rbIntTimeMSChange(Sender: TObject);
-    procedure rbIntTimeSChange(Sender: TObject);
     procedure ReferenceActionExecute(Sender: TObject);
     procedure ReferenceActionUpdate(Sender: TObject);
     procedure ReflectanceActionExecute(Sender: TObject);
@@ -232,7 +227,7 @@ type
     procedure ScopeBgndActionUpdate(Sender: TObject);
     procedure seAverageScansEditingDone(Sender: TObject);
     procedure seBoxcarEditingDone(Sender: TObject);
-    procedure seIntTimeEditingDone(Sender: TObject);
+    procedure seIntTimeUserEdit(Sender: TObject);
     procedure SnapshotActionExecute(Sender: TObject);
     procedure SnapshotActionUpdate(Sender: TObject);
     procedure StartSaveActionExecute(Sender: TObject);
@@ -720,16 +715,7 @@ begin
     begin
       with ActiveMeasurement.Acquisition.Spectrometer do
       begin
-        if (IntegrationTime >= 1000000) then
-        begin
-          rbIntTimeS.Checked := True;
-          seIntTime.Value := IntegrationTime div 1000000;
-        end
-        else
-        begin
-          rbIntTimeMS.Checked := True;
-          seIntTime.Value := IntegrationTime div 1000;
-        end;
+        seIntTime.ValueAs['us'] := IntegrationTime;
 
         seAverageScans.Value := ScansToAverage;
         seBoxcar.Value := BoxcarWidth;
@@ -858,18 +844,31 @@ begin
       BoxcarWidth := seBoxcar.Value;
 end;
 
-procedure TfrmSpectral.seIntTimeEditingDone(Sender: TObject);
+procedure TfrmSpectral.seIntTimeUserEdit(Sender: TObject);
 var
+  Spt: TSpectrometer;
+  Micros: Double;
   NewIntTime: DWord;
 begin
-  if rbIntTimeMS.Checked then
-    NewIntTime := DWord(Round(seIntTime.Value*1000))
-  else
-    NewIntTime := DWord(Round(seIntTime.Value*1000000));
+  if (ActiveMeasurement = nil) or (ActiveMeasurement.Acquisition = nil) then Exit;
+  Spt := ActiveMeasurement.Acquisition.Spectrometer;
+  if Spt = nil then Exit;
 
-  with ActiveMeasurement.Acquisition.Spectrometer do
-    if (NewIntTime <> IntegrationTime) then
-      IntegrationTime := NewIntTime;
+  if seIntTime.State = sesValid then
+  begin
+    // Keep the value inside the limits reported by the spectrometer
+    Micros := seIntTime.ValueAs['us'];
+    if Micros < Spt.MinimumIntegrationTime then
+      Micros := Spt.MinimumIntegrationTime;
+    if (Spt.MaximumIntegrationTime > 0) and (Micros > Spt.MaximumIntegrationTime) then
+      Micros := Spt.MaximumIntegrationTime;
+    NewIntTime := DWord(Round(Micros));
+    if NewIntTime <> Spt.IntegrationTime then
+      Spt.IntegrationTime := NewIntTime;
+    seIntTime.ValueAs['us'] := NewIntTime;
+  end
+  else
+    seIntTime.ValueAs['us'] := Spt.IntegrationTime;
 end;
 
 procedure TfrmSpectral.AbsorbanceActionExecute(Sender: TObject);
@@ -1034,18 +1033,6 @@ end;
 procedure TfrmSpectral.RamanActionUpdate(Sender: TObject);
 begin
   RamanAction.Enabled := False;
-end;
-
-procedure TfrmSpectral.rbIntTimeMSChange(Sender: TObject);
-begin
-  if rbIntTimeMS.Checked then
-    seIntTime.Value := seIntTime.Value*1000;
-end;
-
-procedure TfrmSpectral.rbIntTimeSChange(Sender: TObject);
-begin
-  if rbIntTimeS.Checked then
-  seIntTime.Value := seIntTime.Value/1000;
 end;
 
 // End of view actions

@@ -633,60 +633,15 @@ object frmSpectral: TfrmSpectral
       Left = 2
       Height = 39
       Top = 2
-      Width = 163
+      Width = 124
       Anchors = [akTop, akLeft, akBottom]
       AutoSize = True
       Caption = 'Integration Time'
       ClientHeight = 21
-      ClientWidth = 159
+      ClientWidth = 120
       ParentBackground = False
       TabOrder = 0
-      object pnlIntTimeUnits: TPanel
-        AnchorSideLeft.Control = seIntTime
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = seIntTime
-        AnchorSideTop.Side = asrCenter
-        AnchorSideBottom.Side = asrBottom
-        Left = 102
-        Height = 17
-        Top = 2
-        Width = 57
-        AutoSize = True
-        BorderSpacing.Left = 2
-        BevelOuter = bvNone
-        ClientHeight = 17
-        ClientWidth = 57
-        ParentBackground = False
-        TabOrder = 0
-        object rbIntTimeMS: TRadioButton
-          AnchorSideLeft.Control = pnlIntTimeUnits
-          AnchorSideTop.Control = pnlIntTimeUnits
-          Left = 0
-          Height = 17
-          Top = 0
-          Width = 32
-          Caption = 'ms'
-          TabOrder = 0
-          OnChange = rbIntTimeMSChange
-        end
-        object rbIntTimeS: TRadioButton
-          AnchorSideLeft.Control = rbIntTimeMS
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = rbIntTimeMS
-          AnchorSideTop.Side = asrCenter
-          Left = 34
-          Height = 17
-          Top = 0
-          Width = 23
-          BorderSpacing.Left = 2
-          Caption = 's'
-          Checked = True
-          TabOrder = 1
-          TabStop = True
-          OnChange = rbIntTimeSChange
-        end
-      end
-      object seIntTime: TFloatSpinEdit
+      object seIntTime: TSciEdit
         AnchorSideLeft.Control = gbIntTime
         AnchorSideTop.Control = gbIntTime
         AnchorSideBottom.Control = gbIntTime
@@ -694,13 +649,13 @@ object frmSpectral: TfrmSpectral
         Left = 0
         Height = 21
         Top = 0
-        Width = 100
-        Alignment = taRightJustify
+        Width = 120
+        Text = '100 ms'
+        UnitFamily = ufTime
+        TrackBarFactor = 2
         Anchors = [akTop, akLeft, akBottom]
-        DecimalPlaces = 3
-        TabOrder = 1
-        Value = 1
-        OnEditingDone = seIntTimeEditingDone
+        TabOrder = 0
+        OnUserEdit = seIntTimeUserEdit
       end
     end
     object gbAverageScans: TGroupBox

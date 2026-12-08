@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ButtonPanel,
-  ComCtrls, Spin, StdCtrls, ValEdit, Buttons, uSpectrometer, SptTypes;
+  ComCtrls, Spin, StdCtrls, ValEdit, Buttons, uSciEdit, uSpectrometer, SptTypes;
 
 type
 
@@ -51,12 +51,10 @@ type
     lblIntTime: TLabel;
     lblNoScans: TLabel;
     PageControl: TPageControl;
-    rbMS: TRadioButton;
     rboC: TRadioButton;
-    rbS: TRadioButton;
     rbK: TRadioButton;
     seBoxcar: TSpinEdit;
-    seIntTime: TFloatSpinEdit;
+    seIntTime: TSciEdit;
     seTemp: TFloatSpinEdit;
     seNoScans: TSpinEdit;
     seUpdateinterval: TSpinEdit;
@@ -70,8 +68,6 @@ type
     vleWavelength: TValueListEditor;
     procedure btnApplyAdqChangesClick(Sender: TObject);
     procedure btnResetCalClick(Sender: TObject);
-    procedure rbMSChange(Sender: TObject);
-    procedure rbSChange(Sender: TObject);
     //procedure btnUpdateCalClick(Sender: TObject);
   private
     { private declarations }
@@ -127,18 +123,6 @@ begin
   LoadWavelengthCalibration;
 end;
 
-procedure TConfigurationDlg.rbMSChange(Sender: TObject);
-begin
-  if rbMS.Checked then
-    seIntTime.Value := seIntTime.Value*1000;
-end;
-
-procedure TConfigurationDlg.rbSChange(Sender: TObject);
-begin
-  if rbS.Checked then
-    seIntTime.Value := seIntTime.Value/1000;
-end;
-
 //procedure TConfigurationDlg.btnUpdateCalClick(Sender: TObject);
 //var
 //  NewCoeffs: DoubleArray;
@@ -170,10 +154,12 @@ end;
 
 function TConfigurationDlg.GetIntegrationTime: DWord;
 begin
-  if rbMS.Checked then
-    Result := DWord(Round(seIntTime.Value*1000))
+  if seIntTime.State = sesValid then
+    Result := DWord(Round(seIntTime.ValueAs['us']))
+  else if FSpectrometer <> nil then
+    Result := FSpectrometer.IntegrationTime
   else
-    Result := DWord(Round(seIntTime.Value*1000000));
+    Result := 0;
 end;
 
 function TConfigurationDlg.GetScansToAverage: Word;
@@ -224,16 +210,7 @@ end;
 
 procedure TConfigurationDlg.SetIntegrationTime(Value: DWord);
 begin
-  if Value > 1000000 then
-  begin
-    rbS.Checked := True;
-    seIntTime.Value := FSpectrometer.IntegrationTime/1000000;
-  end
-  else
-  begin
-    rbMS.Checked := True;
-    seIntTime.Value := FSpectrometer.IntegrationTime/1000;
-  end;
+  seIntTime.ValueAs['us'] := Value;
 end;
 
 procedure TConfigurationDlg.SetScansToAverage(Value: Word);

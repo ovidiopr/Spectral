@@ -58,38 +58,16 @@ object ConfigurationDlg: TConfigurationDlg
           Caption = 'Integration time:'
           ParentColor = False
         end
-        object seIntTime: TFloatSpinEdit
+        object seIntTime: TSciEdit
           Left = 116
           Height = 23
           Top = 8
           Width = 141
-          Alignment = taRightJustify
+          Text = '100 ms'
+          UnitFamily = ufTime
+          TrackBarFactor = 2
           Anchors = [akTop, akLeft, akRight]
-          DecimalPlaces = 3
           TabOrder = 0
-          Value = 1
-        end
-        object rbMS: TRadioButton
-          Left = 265
-          Height = 19
-          Top = 10
-          Width = 34
-          Anchors = [akTop, akRight]
-          Caption = 'ms'
-          Checked = True
-          TabOrder = 1
-          TabStop = True
-          OnChange = rbMSChange
-        end
-        object rbS: TRadioButton
-          Left = 305
-          Height = 19
-          Top = 10
-          Width = 23
-          Anchors = [akTop, akRight]
-          Caption = 's'
-          TabOrder = 2
-          OnChange = rbSChange
         end
         object lblBoxcar: TLabel
           Left = 36
