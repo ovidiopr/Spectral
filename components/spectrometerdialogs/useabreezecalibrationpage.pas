@@ -6,7 +6,7 @@ unit uSeaBreezeCalibrationPage;
 interface
 
 uses
-  Classes, SysUtils, Math, Forms, Controls, StdCtrls, uSpectrometer, uSpectrometerPage,
+  Classes, SysUtils, Forms, Controls, StdCtrls, uSpectrometer, uSpectrometerPage,
   uSeaBreezeDriver;
 
 type
@@ -41,7 +41,7 @@ end;
 class function TSeaBreezeCalibrationPage.Supports(ASpectrometer: TSpectrometer): Boolean;
 begin
   Result := (ASpectrometer is TSeaBreezeSpectrometer) and
-    ([cpNonlinearity, cpStrayLight, cpIrradianceCal] * ASpectrometer.Capabilities <> []);
+    ([cpNonlinearity, cpStrayLight] * ASpectrometer.Capabilities <> []);
 end;
 
 procedure TSeaBreezeCalibrationPage.AddCoefficients(Lines: TStrings; const Title: String;
@@ -60,10 +60,10 @@ begin
   Lines.Add('');
 end;
 
+// The irradiance calibration is not read: some models (e.g. USB2000) never answer that request
 procedure TSeaBreezeCalibrationPage.LoadValues;
 var
   Dev: TSeaBreezeSpectrometer;
-  Irr: DoubleArray;
   L: TStringList;
 begin
   Dev := TSeaBreezeSpectrometer(Spectrometer);
@@ -73,16 +73,6 @@ begin
       AddCoefficients(L, 'Nonlinearity correction', Dev.ReadNonlinearityCoeffs);
     if cpStrayLight in Dev.Capabilities then
       AddCoefficients(L, 'Stray light correction', Dev.ReadStrayLightCoeffs);
-    if cpIrradianceCal in Dev.Capabilities then
-    begin
-      Irr := Dev.ReadIrradianceCalibration;
-      if Length(Irr) = 0 then
-        L.Add('Irradiance calibration: not stored in this spectrometer')
-      else
-        L.Add(Format('Irradiance calibration: %d values, from %s to %s', [Length(Irr),
-          FloatToStrF(MinValue(Irr), ffGeneral, 6, 2, DotFormat),
-          FloatToStrF(MaxValue(Irr), ffGeneral, 6, 2, DotFormat)]));
-    end;
     memCalibration.Lines.Assign(L);
   finally
     L.Free;
